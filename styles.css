@@ -1088,6 +1088,8 @@ input:disabled {
   border-color: var(--color-accent);
 }
 
+.filter-reset-btn[hidden] { display: none; }
+
 .filter-reset-btn.is-prominent {
   margin-top: var(--space-md);
   padding: 10px 22px;
