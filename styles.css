@@ -2593,10 +2593,6 @@ div.ecosystem-step {
     height: 64px;
   }
 
-  .brand-sub {
-    display: none;
-  }
-
   .carousel-shell {
     border-radius: var(--radius-sm);
   }
