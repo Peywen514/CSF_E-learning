@@ -300,6 +300,9 @@ function initCatalogFilters() {
   const emptyState = document.querySelector('[data-empty-state]');
   const countDisplay = document.querySelector('[data-results-count]');
   const resetBtns = document.querySelectorAll('[data-filter-reset]');
+  const showAllBtn = document.querySelector('[data-show-all-courses]');
+  const grid = document.querySelector('[data-courses-grid]');
+  const mobileViewport = window.matchMedia('(max-width: 768px)');
 
   if (!courseCards.length) return null;
 
@@ -307,6 +310,8 @@ function initCatalogFilters() {
   let searchQuery = '';
   let onlyCert = false;
   let activeTag = '';
+  let showMobilePreview = true;
+  let lastPreview = null;
 
   // 動態更新各分類按鈕的實際課程筆數
   tabBtns.forEach((btn) => {
@@ -331,6 +336,14 @@ function initCatalogFilters() {
 
   function applyFilters() {
     let visibleCount = 0;
+    const isPreview = mobileViewport.matches && showMobilePreview;
+    if (grid && isPreview !== lastPreview) {
+      const orderedCards = Array.from(courseCards);
+      if (isPreview) orderedCards.sort((a, b) => Number(a.dataset.mobileFeatured || 99) - Number(b.dataset.mobileFeatured || 99));
+      orderedCards.forEach((card) => grid.appendChild(card));
+      lastPreview = isPreview;
+    }
+    if (showAllBtn) showAllBtn.hidden = !isPreview;
 
     courseCards.forEach((card) => {
       const cardCategory = card.getAttribute('data-category') || '';
@@ -348,7 +361,7 @@ function initCatalogFilters() {
       const matchesCert = !onlyCert || hasCert;
       const matchesTag = activeTag === '' || cardTags.includes(activeTag);
 
-      if (matchesCategory && matchesSearch && matchesCert && matchesTag) {
+      if (matchesCategory && matchesSearch && matchesCert && matchesTag && (!isPreview || card.hasAttribute('data-mobile-featured'))) {
         card.style.display = 'flex';
         visibleCount++;
       } else {
@@ -359,7 +372,9 @@ function initCatalogFilters() {
     const isFiltered = activeCategory !== 'all' || searchQuery !== '' || onlyCert || activeTag !== '';
 
     if (countDisplay) {
-      if (onlyCert) {
+      if (isPreview) {
+        countDisplay.textContent = `先顯示 ${visibleCount} 門精選課程，共 ${courseCards.length} 門`;
+      } else if (onlyCert) {
         countDisplay.textContent = `顯示 ${visibleCount} 門可挑戰官方證照課程`;
       } else if (activeTag === 'beginner') {
         countDisplay.textContent = `顯示 ${visibleCount} 門入門推薦課程`;
@@ -382,6 +397,7 @@ function initCatalogFilters() {
   }
 
   function setFilterState({ category = 'all', search = '', certOnly = false, tag = '' } = {}) {
+    showMobilePreview = false;
     activeCategory = category;
     searchQuery = search.trim().toLowerCase();
     onlyCert = Boolean(certOnly);
@@ -396,6 +412,7 @@ function initCatalogFilters() {
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      showMobilePreview = false;
       activeCategory = btn.getAttribute('data-tab-filter') || 'all';
       onlyCert = false;
       activeTag = '';
@@ -406,6 +423,7 @@ function initCatalogFilters() {
 
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
+      showMobilePreview = false;
       searchQuery = e.target.value.trim().toLowerCase();
       onlyCert = false;
       activeTag = '';
@@ -418,6 +436,9 @@ function initCatalogFilters() {
       setFilterState({ category: 'all', search: '', certOnly: false, tag: '' });
     });
   });
+
+  if (showAllBtn) showAllBtn.addEventListener('click', () => setFilterState());
+  mobileViewport.addEventListener('change', applyFilters);
 
   applyFilters();
 
