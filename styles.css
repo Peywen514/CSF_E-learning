@@ -1718,7 +1718,7 @@ input:disabled {
   .ai-explore-card { padding: 10px 14px; }
   .ai-explore-card-map { padding-right: 142px; }
   .ai-explore-card-guide { min-height: 94px; padding-right: 14px; }
-  .ai-explore-card-guide strong { font-size: clamp(0.85rem, 4vw, 1.25rem); white-space: nowrap; }
+  .ai-explore-card-guide strong { font-size: 1.35rem; }
   .ai-explore-card-guide small { padding-right: 100px; }
 }
 
@@ -2033,6 +2033,11 @@ div.ecosystem-step {
 }
 
 .video-title-cert span { display: block; }
+
+@media (max-width: 768px) {
+  .video-title-python { text-wrap: wrap; }
+  .video-title-python span { display: inline; }
+}
 
 .video-modal-dialog {
   max-width: 860px;
