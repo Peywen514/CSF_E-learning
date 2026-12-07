@@ -1717,8 +1717,8 @@ input:disabled {
   .ai-explore-links { grid-template-columns: 1fr; }
   .ai-explore-card { padding: 10px 14px; }
   .ai-explore-card-map { padding-right: 142px; }
-  .ai-explore-card-guide { min-height: 128px; padding-right: 14px; align-items: flex-start; }
-  .ai-explore-card-guide strong { font-size: clamp(0.9rem, 4.5vw, 1.35rem); white-space: nowrap; }
+  .ai-explore-card-guide { min-height: 94px; padding-right: 14px; }
+  .ai-explore-card-guide strong { font-size: clamp(0.85rem, 4vw, 1.25rem); white-space: nowrap; }
   .ai-explore-card-guide small { padding-right: 100px; }
 }
 
