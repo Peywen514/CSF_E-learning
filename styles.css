@@ -1622,6 +1622,10 @@ input:disabled {
   margin-bottom: var(--space-xs);
 }
 
+.ecosystem-title, .ai-explore-title {
+  letter-spacing: normal;
+}
+
 .ecosystem-desc {
   font-size: 18px;
   color: var(--color-navy-muted);
@@ -1634,6 +1638,90 @@ input:disabled {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-lg);
+}
+
+.ai-explore {
+  max-width: 1080px;
+  margin: 36px auto 0;
+}
+
+.ai-explore-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 16px;
+  color: #dcebf3;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ai-explore-title::before, .ai-explore-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: rgba(160, 233, 238, 0.28);
+}
+
+.ai-explore-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.ai-explore-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid rgba(160, 233, 238, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+}
+
+.ai-explore-card:hover { background: rgba(255, 255, 255, 0.14); }
+.ai-explore-card-map { position: relative; min-height: 94px; padding-right: 142px; }
+.ai-map-decor {
+  position: absolute;
+  right: 24px;
+  bottom: 10px;
+  width: 86px;
+  height: 74px;
+  overflow: hidden;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(6, 24, 44, 0.35));
+}
+.ai-map-decor img {
+  position: absolute;
+  max-width: none;
+  width: 138px;
+  height: auto;
+  left: -28px;
+  top: -60px;
+}
+.ai-guide-decor img {
+  width: 152px;
+  left: -32px;
+  top: -74px;
+}
+.ai-explore-card strong, .ai-explore-card small { display: block; }
+.ai-explore-card strong { font-size: 1.35rem; line-height: 1.4; }
+.ai-explore-card small { margin-top: 4px; color: #dcebf3; font-size: 1.05rem; line-height: 1.4; }
+.ai-explore-arrow { font-size: 1.2rem; color: #9ce3ed; }
+
+@media (max-width: 640px) {
+  .ai-explore { margin-top: 24px; }
+  .ai-explore-links { grid-template-columns: 1fr; }
+  .ai-explore-card { padding: 10px 14px; }
+  .ai-explore-card-map { padding-right: 142px; }
+}
+
+@media (max-width: 400px) {
+  .ai-explore-card-map { padding-right: 106px; }
+  .ai-map-decor { right: 12px; transform: scale(0.8); transform-origin: right bottom; }
 }
 
 .ecosystem-step {
