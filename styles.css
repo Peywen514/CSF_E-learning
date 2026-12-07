@@ -1717,10 +1717,14 @@ input:disabled {
   .ai-explore-links { grid-template-columns: 1fr; }
   .ai-explore-card { padding: 10px 14px; }
   .ai-explore-card-map { padding-right: 142px; }
+  .ai-explore-card-guide { min-height: 128px; padding-right: 14px; align-items: flex-start; }
+  .ai-explore-card-guide strong { font-size: clamp(0.9rem, 4.5vw, 1.35rem); white-space: nowrap; }
+  .ai-explore-card-guide small { padding-right: 100px; }
 }
 
 @media (max-width: 400px) {
   .ai-explore-card-map { padding-right: 106px; }
+  .ai-explore-card-guide { padding-right: 14px; }
   .ai-map-decor { right: 12px; transform: scale(0.8); transform-origin: right bottom; }
 }
 
@@ -2615,8 +2619,22 @@ div.ecosystem-step {
   .compass-card-desc {
     font-size: 0.95rem;
     line-height: 1.65;
-    text-wrap: pretty;
+    width: 100%;
+    text-wrap: wrap;
     word-break: break-word;
+  }
+
+  .ecosystem-step .step-desc {
+    width: 100%;
+    text-wrap: wrap;
+  }
+
+  .ecosystem-step-learning {
+    padding-bottom: 86px;
+  }
+
+  .ecosystem-step-learning .step-desc {
+    padding-bottom: 0;
   }
 
   .courses-grid {
@@ -2625,6 +2643,7 @@ div.ecosystem-step {
 
   .course-card-title {
     min-height: auto;
+    text-wrap: wrap;
   }
 
   .ecosystem-grid {
