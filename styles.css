@@ -2032,17 +2032,7 @@ div.ecosystem-step {
   margin: 0;
 }
 
-@media (min-width: 961px) {
-  .video-title-cert { font-size: clamp(0.8rem, 1.05vw, 1.08rem); }
-  .video-title-cert span { display: block; }
-  .video-title-cert span:first-child { white-space: nowrap; }
-}
-
-@media (max-width: 768px) {
-  .video-title-cert { font-size: clamp(0.65rem, 3vw, 1.08rem); }
-  .video-title-cert span { display: block; }
-  .video-title-cert span:first-child { white-space: nowrap; }
-}
+.video-title-cert span { display: block; }
 
 .video-modal-dialog {
   max-width: 860px;
