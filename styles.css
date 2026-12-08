@@ -1268,11 +1268,11 @@ input:disabled {
     border: 2px solid var(--color-accent);
     border-radius: 50%;
     transform: translate(-20%, -50%);
-    animation: audience-lens-move 2.5s ease-in-out infinite alternate;
+    animation: audience-lens-move 2.5s ease-in-out 2 alternate;
     pointer-events: none;
   }
 
-  .audience-lens::after {
+  .course-card.is-audience-active .audience-lens::after {
     content: '';
     position: absolute;
     width: 0.7em;

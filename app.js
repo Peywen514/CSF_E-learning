@@ -69,11 +69,30 @@ function initAudienceLens() {
   const cards = document.querySelectorAll('.course-card');
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const playedOnTouch = new WeakSet();
+  const timers = new WeakMap();
+
+  function stopLens(card) {
+    clearTimeout(timers.get(card));
+    card.classList.remove('is-audience-active');
+  }
+
+  function playLens(card) {
+    stopLens(card);
+    card.classList.add('is-audience-active');
+    timers.set(card, setTimeout(() => stopLens(card), 5000));
+  }
+
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const card = entry.target.closest('.course-card');
       if (card && !hover.matches && !reduceMotion.matches) {
-        card.classList.toggle('is-audience-active', entry.isIntersecting);
+        if (entry.isIntersecting && !playedOnTouch.has(card)) {
+          playedOnTouch.add(card);
+          playLens(card);
+        } else if (!entry.isIntersecting) {
+          stopLens(card);
+        }
       }
     });
   }, { threshold: 0.5 }) : null;
@@ -82,10 +101,10 @@ function initAudienceLens() {
     const label = card.querySelector('.audience-label');
     if (label && observer) observer.observe(label);
     card.addEventListener('mouseenter', () => {
-      if (hover.matches && !reduceMotion.matches) card.classList.add('is-audience-active');
+      if (hover.matches && !reduceMotion.matches) playLens(card);
     });
     card.addEventListener('mouseleave', () => {
-      if (hover.matches) card.classList.remove('is-audience-active');
+      if (hover.matches) stopLens(card);
     });
   });
 }
