@@ -64,6 +64,38 @@ function createFocusManager(container, initialFocus) {
   };
 }
 
+// 觸控裝置在標籤進入畫面時顯示效果；滑鼠裝置則沿用移入觸發。
+function initAudienceLens() {
+  const cards = document.querySelectorAll('.course-card');
+  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const card = entry.target.closest('.course-card');
+      if (card && !hover.matches && !reduceMotion.matches) {
+        card.classList.toggle('is-audience-active', entry.isIntersecting);
+      }
+    });
+  }, { threshold: 0.5 }) : null;
+
+  cards.forEach((card) => {
+    const label = card.querySelector('.audience-label');
+    if (label && observer) observer.observe(label);
+    card.addEventListener('mouseenter', () => {
+      if (hover.matches && !reduceMotion.matches) card.classList.add('is-audience-active');
+    });
+    card.addEventListener('mouseleave', () => {
+      if (hover.matches) card.classList.remove('is-audience-active');
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAudienceLens);
+} else {
+  initAudienceLens();
+}
+
 /* ==================================================
  * 1. 行動端導覽抽屜選單 (Navigation Drawer)
  * ================================================== */
@@ -75,15 +107,20 @@ function initDrawer() {
   const drawerLinks = document.querySelectorAll('.drawer-link, .drawer-footer-link');
 
   if (!drawer || !backdrop) return;
-  const focusManager = createFocusManager(drawer, closeBtn);
+  const focusManager = createFocusManager(drawer, drawer.querySelector('.drawer-link'));
   drawer.inert = true;
 
   function openDrawer() {
+    const rect = toggleBtn.getBoundingClientRect();
+    drawer.style.setProperty('--menu-origin-x', `${rect.left + rect.width / 2}px`);
+    drawer.style.setProperty('--menu-origin-y', `${rect.top + rect.height / 2}px`);
     drawer.classList.add('is-active');
+    toggleBtn.classList.add('is-open');
+    toggleBtn.closest('.site-header').classList.add('menu-open');
     drawer.inert = false;
     backdrop.classList.add('is-active');
     drawer.setAttribute('aria-hidden', 'false');
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    if (toggleBtn) { toggleBtn.setAttribute('aria-expanded', 'true'); toggleBtn.setAttribute('aria-label', '關閉導覽選單'); }
     document.body.style.overflow = 'hidden';
     focusManager.open(toggleBtn);
   }
@@ -91,15 +128,17 @@ function initDrawer() {
   function closeDrawer() {
     focusManager.close();
     drawer.classList.remove('is-active');
+    toggleBtn.classList.remove('is-open');
+    toggleBtn.closest('.site-header').classList.remove('menu-open');
     drawer.inert = true;
     backdrop.classList.remove('is-active');
     drawer.setAttribute('aria-hidden', 'true');
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    if (toggleBtn) { toggleBtn.setAttribute('aria-expanded', 'false'); toggleBtn.setAttribute('aria-label', '打開導覽選單'); }
     document.body.style.overflow = '';
   }
 
   if (toggleBtn) {
-    toggleBtn.addEventListener('click', openDrawer);
+    toggleBtn.addEventListener('click', () => drawer.classList.contains('is-active') ? closeDrawer() : openDrawer());
   }
 
   if (closeBtn) {
