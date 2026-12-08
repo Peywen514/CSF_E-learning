@@ -1176,6 +1176,10 @@ input:disabled {
   letter-spacing: -0.01em;
 }
 
+@media (max-width: 768px) {
+  .course-title-desktop-break { display: none; }
+}
+
 .card-meta-bar {
   display: flex;
   align-items: center;
